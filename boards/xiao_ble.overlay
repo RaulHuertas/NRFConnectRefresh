@@ -1,0 +1,35 @@
+&led0 {
+	gpios = <&gpio0 2 GPIO_ACTIVE_LOW>;
+};
+
+&led1 {
+	gpios = <&gpio0 3 GPIO_ACTIVE_LOW>;
+};
+
+&led2 {
+	gpios = <&gpio0 28 GPIO_ACTIVE_LOW>;
+};
+
+&pinctrl {
+	pwm0_default: pwm0_default {
+		group1 {
+			psels = <NRF_PSEL(PWM_OUT0, 0, 6)>;
+			nordic,invert; /* Needed for active-low onboard LEDs */
+		};
+	};
+
+	pwm0_sleep: pwm0_sleep {
+		group1 {
+			psels = <NRF_PSEL(PWM_OUT0, 0, 6)>;
+			low-power-enable;
+		};
+	};
+};
+
+&pwm0 {
+	status = "okay";
+	pinctrl-0 = <&pwm0_default>;
+	pinctrl-1 = <&pwm0_sleep>;
+	pinctrl-names = "default", "sleep";
+};
+
