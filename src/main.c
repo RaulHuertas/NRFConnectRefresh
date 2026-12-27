@@ -40,7 +40,7 @@ int main(void)
 
 	while (1)
 	{
-		pulse = period / 4;
+		pulse = 0 * period / 4;
 		pwm_set_dt(&pwm_led0, period, pulse);
 		k_sleep(K_MSEC(500));
 
